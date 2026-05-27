@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VSEPR/TRPEV · Biologia molecular e anfipáticas</title>
+<style>
+:root{
+  --bg:#f3f8fc; --ink:#10243d; --muted:#607086; --surface:#fff; --line:#d7e4f2;
+  --blue:#1267b3; --cyan:#0ea5a3; --purple:#7c3aed; --orange:#f59e0b; --green:#059669; --red:#dc2626;
+  --shadow:0 18px 48px rgba(20,42,77,.11); --radius:24px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(180deg,#eaf5ff,#f8fbff 32%,#f3f8fc);color:var(--ink)}
+a{text-decoration:none;color:inherit}
+button,input,select{font:inherit}
+.container{width:min(1180px,94vw);margin:auto}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:12px;font-weight:950;color:#0b315a}
+.logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;color:#fff;font-size:22px}
+.brand small{display:block;font-size:12px;font-weight:850;color:var(--muted)}
+.navlinks{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.navlinks a{padding:9px 11px;border-radius:999px;color:#334e68;font-weight:900;font-size:13px}
+.navlinks a:hover,.navlinks a.active{background:#e7f2ff;color:#0b58a0}
+.hero{padding:58px 0 30px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:28px;align-items:center}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:950;color:#0b58a0}
+h1{font-size:clamp(40px,5.4vw,72px);letter-spacing:-.055em;line-height:.98;margin:18px 0 16px;color:#0c253f}
+h2{font-size:clamp(27px,3.2vw,43px);line-height:1.05;margin:0 0 14px;letter-spacing:-.035em;color:#123f68}
+h3{font-size:22px;margin:0 0 8px;color:#0d2745}
+p{line-height:1.55}
+.lead{font-size:19px;line-height:1.55;color:#465a70;margin:0 0 20px}
+.btn{border:1px solid var(--line);background:#fff;color:#0b58a0;padding:12px 15px;border-radius:14px;font-weight:950;cursor:pointer;box-shadow:0 6px 18px rgba(20,42,77,.06)}
+.btn.primary{background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;border:0}
+.btn.orange{background:#fff7ed;color:#c2410c;border-color:#fed7aa}
+.btn.green{background:#ecfdf5;color:#047857;border-color:#bbf7d0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.card{background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+.kpi{padding:14px;border-radius:17px;background:#f7fbff;border:1px solid var(--line)}
+.kpi strong{display:block;font-size:14px;color:var(--blue)}
+.kpi span{font-size:13px;color:var(--muted);font-weight:760}
+.section{padding:36px 0}
+.section-title{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:17px}
+.section-title p{max-width:760px;color:var(--muted);font-weight:650;margin:0}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pill{display:inline-flex;border-radius:999px;padding:6px 10px;background:#e8f3ff;color:#0b58a0;font-weight:950;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.note{background:#eef9f8;border:1px solid #bfe6e2;color:#144e50;border-radius:18px;padding:14px;font-weight:760}
+.notice{border-left:6px solid var(--orange);background:#fff8e8;border-radius:18px;padding:14px;color:#7c3b08;font-weight:760}
+.table{width:100%;border-collapse:collapse;background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.table th{background:#e6f0fa;color:#143b62;text-align:left;font-size:13px;padding:11px}
+.table td{border-top:1px solid var(--line);padding:11px;vertical-align:top;font-size:14px;line-height:1.45}
+.sim-panel{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:stretch}
+.sim-card{border:1px solid var(--line);border-radius:26px;background:linear-gradient(145deg,#fff,#f5fbff);padding:18px;box-shadow:var(--shadow)}
+.stage{width:100%;min-height:440px;border-radius:22px;border:1px solid var(--line);background:radial-gradient(circle at 50% 40%,#fff,#edf6ff);display:grid;place-items:center;overflow:hidden;position:relative}
+#vseprSvg{width:100%;height:440px}
+.controls{display:grid;gap:12px;margin-top:14px}
+.control{border:1px solid var(--line);border-radius:16px;background:#fff;padding:12px}
+.control label{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:950;color:#0d2745}
+.control small{display:block;color:var(--muted);font-weight:700;margin-top:4px}
+input[type=range]{width:100%;accent-color:var(--blue)}
+.readouts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.readout{border:1px solid var(--line);border-radius:15px;background:#fff;padding:11px}
+.readout span{display:block;color:var(--muted);font-size:12px;font-weight:850}
+.readout strong{font-size:19px;color:#0d2745}
+.energy-box{width:100%;border:1px solid var(--line);border-radius:22px;background:#fff;padding:12px;margin-top:12px}
+#energySvg{width:100%;height:220px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 10px;font-size:12px;font-weight:900;color:#40556d}
+.dot{width:11px;height:11px;border-radius:50%;display:inline-block}
+.dot.bond{background:#1267b3}.dot.lp{background:#7c3aed}.dot.energy{background:#f59e0b}.dot.dipole{background:#dc2626}
+.geom-card{position:relative;overflow:hidden}
+.geom-card:before{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:linear-gradient(90deg,var(--blue),var(--cyan))}
+.geom-mini{height:118px;border-radius:16px;border:1px solid var(--line);background:#f8fbff;margin:12px 0;display:grid;place-items:center}
+.check{border:1px solid #c7ddff;background:linear-gradient(145deg,#fff,#f0f7ff);border-radius:22px;padding:16px;margin-top:16px}
+.check h3{color:#0b58a0}
+.check .q{font-weight:900;color:#0d2745;margin:8px 0}
+.check .answers{display:grid;gap:8px}
+.check button,.quiz button{border:1px solid var(--line);background:#fff;border-radius:14px;padding:11px;text-align:left;cursor:pointer;font-weight:760}
+.check button.correct,.quiz button.correct{border-color:#22c55e;background:#dcfce7;color:#166534}
+.check button.wrong,.quiz button.wrong{border-color:#ef4444;background:#fee2e2;color:#991b1b}
+.feedback{display:none;margin-top:10px;border-radius:16px;padding:12px;background:#f1f5f9;border:1px solid #dbe7f6;color:#334155;font-weight:760}
+.feedback.show{display:block}
+.quiz-item{border:1px solid var(--line);background:#fff;border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:0 8px 24px rgba(20,42,77,.05)}
+.quiz-item h4{font-size:18px;margin:0 0 10px;color:#0d2745}
+.quiz .answers{display:grid;gap:8px}
+.quiz-toolbar{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.footer{padding:36px 0;color:#66788f;border-top:1px solid var(--line);margin-top:40px}
+.ref-list p{margin:.35rem 0;color:#475569}
+@media (max-width:980px){
+  .hero-grid,.grid-2,.grid-3,.grid-4,.sim-panel{grid-template-columns:1fr}
+  .nav{align-items:flex-start;flex-direction:column}
+  .kpis,.readouts{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:620px){
+  h1{font-size:40px}
+  .card{padding:17px}
+  .kpis,.readouts{grid-template-columns:1fr}
+  #vseprSvg{height:360px}
+  .stage{min-height:360px}
+}
+
+/* ===== V25: Biologia, encaixe molecular e moléculas anfipáticas ===== */
+.bio-lab{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:stretch}
+.bio-stage{width:100%;min-height:410px;border-radius:22px;border:1px solid var(--line);background:radial-gradient(circle at 50% 42%,#fff,#eff8ff);display:grid;place-items:center;overflow:hidden}
+.bio-stage svg{width:100%;height:410px}
+.bio-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.bio-tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 12px;font-weight:950;color:#38536f;cursor:pointer}
+.bio-tab.active{background:#0b68b6;color:#fff;border-color:#0b68b6}
+.bio-explain{border:1px solid var(--line);background:#fff;border-radius:22px;padding:16px;box-shadow:0 8px 24px rgba(20,42,77,.05)}
+.bio-explain h3{color:#0b58a0}
+.bio-controls{display:grid;gap:10px;margin-top:12px}
+.bio-control{border:1px solid var(--line);background:#f8fbff;border-radius:16px;padding:12px}
+.bio-control label{display:flex;justify-content:space-between;gap:10px;font-weight:950;color:#0d2745}
+.bio-control small{display:block;color:#607086;font-weight:750;margin-top:4px}
+.bio-readouts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.molecule-card{border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#fff,#f8fbff);padding:16px}
+.molecule-card h3{font-size:20px}
+.fit-meter{height:16px;border-radius:999px;background:#e5eef7;overflow:hidden;margin:10px 0}
+.fit-meter span{display:block;height:100%;width:50%;background:linear-gradient(90deg,#f59e0b,#0ea5a3);border-radius:999px}
+.bio-mini-question{margin-top:14px;border:1px solid #c7ddff;background:#f0f7ff;border-radius:18px;padding:13px}
+.bio-mini-question strong{display:block;margin-bottom:8px;color:#0d2745}
+.bio-mini-question button{display:block;width:100%;margin:7px 0;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px;text-align:left;font-weight:780;cursor:pointer}
+.bio-mini-question button.correct{background:#dcfce7;border-color:#22c55e;color:#166534}
+.bio-mini-question button.wrong{background:#fee2e2;border-color:#ef4444;color:#991b1b}
+.bio-feedback{display:none;margin-top:8px;background:#fff;border:1px solid #dbe7f6;border-radius:14px;padding:10px;font-weight:760;color:#334155}
+.bio-feedback.show{display:block}
+.amp-table{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.amp-table div{border:1px solid var(--line);border-radius:17px;background:#fff;padding:13px}
+.amp-table strong{display:block;color:#0b58a0;margin-bottom:5px}
+@media (max-width:980px){.bio-lab{grid-template-columns:1fr}.bio-readouts,.amp-table{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="container nav">
+    <a class="brand" href="#top"><div class="logo">∠</div><div>VSEPR / TRPEV<small>geometria molecular interativa</small></div></a>
+    <nav class="navlinks">
+      <a href="#modelo">Modelo</a><a href="#simulacao">Simulação</a><a href="#geometrias">Geometrias</a><a href="#polaridade">Polaridade</a><a href="#bio">Biologia</a><a href="#limites">Limites</a><a href="#desafio">Desafio</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">V25 · TRPEV/VSEPR + Biologia molecular</span>
+      <h1>Da repulsão dos pares eletrônicos à forma molecular</h1>
+      <p class="lead">Uma página profissional para estudar como nuvens eletrônicas ao redor de um átomo central se afastam, reduzem repulsões e produzem geometrias que ajudam a explicar polaridade, propriedades, encaixe molecular, micelas e membranas.</p>
+      <div class="actions">
+        <a class="btn primary" href="#simulacao">Abrir simulação</a>
+        <a class="btn green" href="#geometrias">Ver geometrias</a>
+        <a class="btn orange" href="#desafio">Ir ao desafio</a>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><strong>Ideia central</strong><span>pares eletrônicos se repelem</span></div>
+        <div class="kpi"><strong>Resultado</strong><span>arranjo de menor repulsão</span></div>
+        <div class="kpi"><strong>Produto</strong><span>geometria + polaridade</span></div>
+        <div class="kpi"><strong>Modelo</strong><span>qualitativo, não quântico</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <span class="pill">pergunta-guia</span>
+      <h2>Por que a molécula tem essa forma?</h2>
+      <p>A TRPEV/VSEPR parte de uma imagem simples: domínios eletrônicos ao redor do átomo central se repelem e se organizam para ficar o mais afastados possível.</p>
+      <div class="note"><strong>Frase para guardar:</strong> a forma molecular nasce da tentativa de reduzir repulsões entre regiões de densidade eletrônica.</div>
+      <p>Na página, você verá a energia qualitativa diminuindo enquanto os domínios se aproximam da geometria de maior estabilidade.</p>
+    </div>
+  </div>
+</section>
+
+<section id="modelo" class="section">
+  <div class="container">
+    <div class="section-title">
+      <div><span class="pill">modelo conceitual</span><h2>O que a VSEPR explica?</h2></div>
+      <p>Ela prevê a geometria molecular a partir do número de domínios eletrônicos e do efeito dos pares livres.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <h3>1. Domínios eletrônicos</h3>
+        <p>Cada ligação simples, dupla ou tripla conta como um domínio eletrônico. Pares livres também contam como domínios, mas não aparecem como átomos na geometria molecular.</p>
+      </div>
+      <div class="card">
+        <h3>2. Repulsão relativa</h3>
+        <p>A ordem qualitativa usada no modelo é: <strong>par livre–par livre &gt; par livre–par ligante &gt; par ligante–par ligante</strong>.</p>
+      </div>
+      <div class="card">
+        <h3>3. Energia mínima</h3>
+        <p>Na simulação, o gráfico mostra uma energia qualitativa de repulsão. Ao reorganizar as nuvens, a energia cai até uma região de mínimo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="simulacao" class="section">
+  <div class="container">
+    <div class="section-title">
+      <div><span class="pill">simulação principal</span><h2>Energia × arranjo espacial 3D</h2></div>
+      <p>Arraste o controle de relaxação: as nuvens eletrônicas saem de um arranjo comprimido e avançam para uma geometria mais estável.</p>
+    </div>
+    <div class="sim-panel">
+      <div class="sim-card">
+        <h3>Simulação VSEPR</h3>
+        <div class="stage"><svg id="vseprSvg" viewBox="0 0 760 470"></svg></div>
+        <div class="legend">
+          <span><i class="dot bond"></i>par ligante / átomo ligado</span>
+          <span><i class="dot lp"></i>par livre</span>
+          <span><i class="dot energy"></i>mínimo de energia</span>
+          <span><i class="dot dipole"></i>dipolo resultante</span>
+        </div>
+      </div>
+      <div class="sim-card">
+        <h3>Controles e leitura</h3>
+        <div class="controls">
+          <div class="control">
+            <label>Molécula
+              <select id="molSelect" class="btn">
+                <option value="CO2">CO₂ · AX₂ · linear</option>
+                <option value="BF3">BF₃ · AX₃ · trigonal plana</option>
+                <option value="CH4">CH₄ · AX₄ · tetraédrica</option>
+                <option value="NH3">NH₃ · AX₃E · piramidal</option>
+                <option value="H2O">H₂O · AX₂E₂ · angular</option>
+                <option value="CCl4">CCl₄ · AX₄ · tetraédrica</option>
+                <option value="PCl5">PCl₅ · AX₅ · bipirâmide trigonal</option>
+                <option value="SF6">SF₆ · AX₆ · octaédrica</option>
+              </select>
+            </label>
+            <small>Escolha a espécie para comparar domínios eletrônicos, geometria e polaridade.</small>
+          </div>
+          <div class="control">
+            <label>Relaxação para menor energia <strong id="relaxOut">100%</strong></label>
+            <input id="relaxRange" type="range" min="0" max="100" step="1" value="100">
+            <small>0% = domínios comprimidos; 100% = arranjo idealizado de menor repulsão.</small>
+          </div>
+          <div class="control">
+            <label>Volume relativo do par livre <strong id="lpOut">1,55×</strong></label>
+            <input id="lpRange" type="range" min="1" max="2.2" step="0.05" value="1.55">
+            <small>Aumentar esse valor mostra por que pares livres comprimem ângulos de ligação.</small>
+          </div>
+          <div class="control">
+            <label>Rotação 3D <strong id="rotOut">35°</strong></label>
+            <input id="rotRange" type="range" min="0" max="360" step="1" value="35">
+            <small>Gire a projeção para perceber que a geometria não é apenas desenho 2D.</small>
+          </div>
+        </div>
+        <div class="readouts">
+          <div class="readout"><span>AXE</span><strong id="axeOut">--</strong></div>
+          <div class="readout"><span>geometria molecular</span><strong id="geomOut">--</strong></div>
+          <div class="readout"><span>energia relativa</span><strong id="energyOut">--</strong></div>
+        </div>
+        <div class="energy-box">
+          <svg id="energySvg" viewBox="0 0 520 220"></svg>
+        </div>
+        <div class="note" id="interpretOut"></div>
+      </div>
+    </div>
+    <div class="check">
+      <h3>Checkpoint rápido</h3>
+      <div class="q">Se uma molécula tem quatro domínios eletrônicos, mas dois são pares livres, qual é a geometria molecular esperada?</div>
+      <div class="answers">
+        <button data-correct="false">Tetraédrica, porque há quatro domínios.</button>
+        <button data-correct="true">Angular, porque apenas dois domínios são átomos ligados.</button>
+        <button data-correct="false">Linear, porque há dois pares livres.</button>
+      </div>
+      <div class="feedback">A geometria eletrônica é tetraédrica, mas a geometria molecular considera a posição dos átomos. Em AX₂E₂, como H₂O, a forma molecular é angular.</div>
+    </div>
+  </div>
+</section>
+
+<section id="geometrias" class="section">
+  <div class="container">
+    <div class="section-title">
+      <div><span class="pill">guia visual</span><h2>Geometrias fundamentais</h2></div>
+      <p>O número total de domínios eletrônicos define a geometria eletrônica inicial.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card geom-card"><h3>2 domínios</h3><div class="geom-mini" id="miniLinear"></div><p><strong>Linear</strong> · 180° · exemplo: CO₂.</p></div>
+      <div class="card geom-card"><h3>3 domínios</h3><div class="geom-mini" id="miniTrig"></div><p><strong>Trigonal plana</strong> · 120° · exemplo: BF₃.</p></div>
+      <div class="card geom-card"><h3>4 domínios</h3><div class="geom-mini" id="miniTetra"></div><p><strong>Tetraédrica</strong> · 109,5° · exemplo: CH₄; com pares livres gera NH₃ e H₂O.</p></div>
+      <div class="card geom-card"><h3>5 domínios</h3><div class="geom-mini" id="miniTBP"></div><p><strong>Bipirâmide trigonal</strong> · 90°/120° · exemplo: PCl₅.</p></div>
+      <div class="card geom-card"><h3>6 domínios</h3><div class="geom-mini" id="miniOct"></div><p><strong>Octaédrica</strong> · 90° · exemplo: SF₆.</p></div>
+      <div class="card geom-card"><h3>Pares livres</h3><div class="geom-mini" id="miniLP"></div><p><strong>Comprimem ângulos</strong>: H₂O ≈104,5°; NH₃ ≈107°.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="polaridade" class="section">
+  <div class="container">
+    <div class="section-title">
+      <div><span class="pill">geometria e polaridade</span><h2>Ligação polar não garante molécula polar</h2></div>
+      <p>A polaridade molecular depende das ligações e da geometria: os dipolos podem se somar ou se cancelar.</p>
+    </div>
+    <table class="table">
+      <tr><th>Molécula</th><th>Forma</th><th>Resultado</th><th>Leitura didática</th></tr>
+      <tr><td>CO₂</td><td>Linear</td><td>Apolar</td><td>As ligações C=O são polares, mas os dipolos se cancelam.</td></tr>
+      <tr><td>H₂O</td><td>Angular</td><td>Polar</td><td>As ligações O–H são polares e os dipolos não se cancelam.</td></tr>
+      <tr><td>BF₃</td><td>Trigonal plana</td><td>Apolar</td><td>A simetria cancela os dipolos B–F.</td></tr>
+      <tr><td>NH₃</td><td>Piramidal trigonal</td><td>Polar</td><td>O par livre quebra a simetria e há dipolo resultante.</td></tr>
+      <tr><td>CCl₄</td><td>Tetraédrica</td><td>Apolar</td><td>A geometria simétrica cancela os dipolos C–Cl.</td></tr>
+    </table>
+    <div class="notice" style="margin-top:14px"><strong>Frase de saída:</strong> para decidir polaridade molecular, pergunte: as ligações são polares? A geometria faz os dipolos se cancelarem?</div>
+  </div>
+</section>
+
+
+<section id="bio" class="section">
+  <div class="container">
+    <div class="section-title">
+      <div><span class="pill">conexões biológicas</span><h2>Por que a geometria molecular importa em Biologia?</h2></div>
+      <p>A forma 3D, a polaridade e a distribuição de regiões polares/apolares ajudam a explicar encaixe molecular, passagem por membranas, formação de micelas e propriedades das moléculas.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="molecule-card">
+        <h3>1. Encaixe molecular</h3>
+        <p>Moléculas não interagem apenas por “ter ligação”; elas precisam apresentar forma e distribuição de cargas compatíveis com o alvo.</p>
+      </div>
+      <div class="molecule-card">
+        <h3>2. Propriedades</h3>
+        <p>Geometria + polaridade ajudam a prever solubilidade, forças intermoleculares, ponto de ebulição e passagem por ambientes apolares.</p>
+      </div>
+      <div class="molecule-card">
+        <h3>3. Anfipáticas</h3>
+        <p>Moléculas com cabeça polar e cauda apolar podem se organizar em micelas e bicamadas, como ocorre em sistemas de membrana.</p>
+      </div>
+    </div>
+
+    <div class="bio-lab" style="margin-top:18px">
+      <div class="sim-card">
+        <h3>Laboratório biológico interativo</h3>
+        <div class="bio-tabs">
+          <button class="bio-tab active" data-bio-mode="fit">Encaixe molecular</button>
+          <button class="bio-tab" data-bio-mode="micelle">Micela</button>
+          <button class="bio-tab" data-bio-mode="membrane">Membrana</button>
+          <button class="bio-tab" data-bio-mode="properties">Propriedades</button>
+        </div>
+        <div class="bio-stage"><svg id="bioSvg" viewBox="0 0 760 430"></svg></div>
+        <div class="legend">
+          <span><i class="dot bond"></i>região polar / carga</span>
+          <span><i class="dot lp"></i>alvo / receptor</span>
+          <span><i class="dot energy"></i>região apolar</span>
+          <span><i class="dot dipole"></i>barreira / incompatibilidade</span>
+        </div>
+      </div>
+
+      <div class="bio-explain">
+        <h3 id="bioTitle">Encaixe molecular: forma + polaridade</h3>
+        <p id="bioText">A geometria de uma molécula altera como ela se encaixa em um alvo biológico. O encaixe fica melhor quando forma e regiões polares/apolares são complementares.</p>
+
+        <div class="bio-controls">
+          <div class="bio-control" id="shapeControl">
+            <label>Complementaridade de forma <strong id="shapeOut">70%</strong></label>
+            <input id="shapeRange" type="range" min="0" max="100" value="70">
+            <small>Aumente para melhorar o encaixe geométrico entre molécula e alvo.</small>
+          </div>
+          <div class="bio-control" id="polarControl">
+            <label>Compatibilidade polar/apolar <strong id="polarOut">65%</strong></label>
+            <input id="polarRange" type="range" min="0" max="100" value="65">
+            <small>Aumente para alinhar regiões polares com regiões polares e regiões apolares com regiões apolares.</small>
+          </div>
+          <div class="bio-control" id="assemblyControl" style="display:none">
+            <label>Fração de moléculas anfipáticas <strong id="ampOut">60%</strong></label>
+            <input id="ampRange" type="range" min="0" max="100" value="60">
+            <small>Acima de certo ponto, as moléculas tendem a se organizar para esconder as caudas apolares da água.</small>
+          </div>
+        </div>
+
+        <div class="bio-readouts">
+          <div class="readout"><span>encaixe</span><strong id="fitOut">--</strong></div>
+          <div class="readout"><span>solubilidade</span><strong id="solOut">--</strong></div>
+          <div class="readout"><span>organização</span><strong id="orgOut">--</strong></div>
+        </div>
+
+        <div class="fit-meter"><span id="fitBar"></span></div>
+        <div class="note" id="bioInterpret"></div>
+
+        <div class="bio-mini-question">
+          <strong id="bioQuestion">Por que a forma 3D de uma molécula importa no encaixe com um alvo biológico?</strong>
+          <div id="bioAnswers"></div>
+          <div class="bio-feedback" id="bioFeedback"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="amp-table">
+      <div><strong>Região polar</strong>Interage melhor com água; no exemplo do PDF, corresponde à parte hidrofílica.</div>
+      <div><strong>Região apolar</strong>Interage melhor com ambientes apolares; no exemplo do PDF, corresponde à cadeia hidrofóbica.</div>
+      <div><strong>Auto-organização</strong>Micelas e bicamadas diminuem o contato das caudas apolares com a água.</div>
+    </div>
+
+    <div class="notice" style="margin-top:14px">
+      <strong>Integração com VSEPR:</strong> VSEPR ajuda a prever a forma; a forma ajuda a decidir polaridade; polaridade e distribuição espacial ajudam a explicar solubilidade, encaixe molecular e organização de moléculas anfipáticas.
+    </div>
+  </div>
+</section>
+
+<section id="limites" class="section">
+  <div class="container">
+    <div class="section-title">
+      <div><span class="pill">rigor científico</span><h2>Limitações do modelo</h2></div>
+      <p>A VSEPR é poderosa como primeira aproximação, mas não substitui modelos quânticos, medidas experimentais ou discussões de orbitais.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card"><h3>Não é cálculo quântico</h3><p>O gráfico de energia da página é qualitativo. Ele mostra a tendência de redução da repulsão, não uma energia molecular real calculada.</p></div>
+      <div class="card"><h3>Não resolve todos os casos</h3><p>Espécies com metais de transição, efeito do par inerte e sistemas com sutilezas orbitais podem fugir das previsões simples.</p></div>
+      <div class="card"><h3>Usar junto com outros modelos</h3><p>VSEPR ajuda a prever forma; hibridização e orbitais moleculares ajudam a explicar outros aspectos da ligação.</p></div>
+    </div>
+    <div class="note" style="margin-top:14px">Vídeo indicado pelo professor: <a href="https://youtu.be/Cs2P3Bx2IyU?si=ITbQAvXSB4DsGtO3" target="_blank" rel="noopener"><strong>assistir no YouTube</strong></a>. Use como apoio para observar a repulsão dos pares eletrônicos e o efeito na geometria.</div>
+  </div>
+</section>
+
+<section id="desafio" class="section">
+  <div class="container">
+    <div class="section-title">
+      <div><span class="pill">desafio final</span><h2>20 questões com feedback formativo</h2></div>
+      <p>Clique em uma alternativa. A página marca acerto/erro e mostra uma devolutiva para corrigir o raciocínio.</p>
+    </div>
+    <div class="card quiz">
+      <div class="quiz-toolbar"><strong id="scoreBox">Pontuação: 0/20</strong><button class="btn" id="resetQuiz">Reiniciar desafio</button></div>
+      <div id="quizList"></div>
+    </div>
+  </div>
+</section>
+
+<section id="referencias" class="section">
+  <div class="container">
+    <div class="section-title"><div><span class="pill">referências do material</span><h2>Fontes usadas na construção</h2></div></div>
+    <div class="card ref-list">
+      <p>Material anexo: <em>VSEPR Theory: Predicting Molecular Geometry</em>.</p>
+      <p>Material anexo: <em>Ligação covalente — Polaridade de Moléculas Poliatômicas / TRPEV</em>.</p>
+      <p>Referências conceituais citadas no próprio material: Sidgwick & Powell; Gillespie & Nyholm; Chem LibreTexts; PhET Molecule Shapes.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer"><div class="container">V25 · página HTML única para GitHub Pages · TRPEV/VSEPR, energia qualitativa, polaridade, encaixe molecular e moléculas anfipáticas.</div></footer>
+
+<script>
+const QUIZ = [{"q": "A teoria VSEPR/TRPEV prevê principalmente:", "opts": ["a massa molar exata de uma substância", "a geometria 3D a partir da repulsão entre domínios eletrônicos", "a cor de uma molécula em solução", "a velocidade de evaporação de qualquer composto"], "ans": 1, "fb": "VSEPR/TRPEV é um modelo para prever a disposição espacial dos domínios eletrônicos ao redor do átomo central."}, {"q": "Na VSEPR, um par isolado costuma repelir mais fortemente porque:", "opts": ["é atraído por dois núcleos ao mesmo tempo", "ocupa maior volume ao redor do átomo central", "não possui elétrons", "sempre forma íons livres"], "ans": 1, "fb": "Pares isolados ficam associados a um único núcleo e ocupam maior volume relativo, comprimindo ângulos de ligação."}, {"q": "A ordem qualitativa de repulsão mais usada é:", "opts": ["PL–PL > PL–PB > PB–PB", "PB–PB > PL–PB > PL–PL", "PL–PB > PB–PB > PL–PL", "todas as repulsões são iguais"], "ans": 0, "fb": "Par livre–par livre geralmente repele mais que par livre–par ligante, que repele mais que par ligante–par ligante."}, {"q": "Uma molécula AX2 sem pares livres no átomo central tende a ser:", "opts": ["angular", "linear", "tetraédrica", "piramidal trigonal"], "ans": 1, "fb": "Dois domínios eletrônicos se afastam ao máximo ficando a 180°: geometria linear."}, {"q": "CO₂ é apolar no conjunto porque:", "opts": ["as ligações C=O são apolares", "a molécula é linear e os dipolos se cancelam", "o carbono é metal", "não há domínios eletrônicos"], "ans": 1, "fb": "CO₂ tem ligações polares, mas a geometria linear simétrica faz os dipolos se cancelarem."}, {"q": "BF₃ é um exemplo clássico de geometria:", "opts": ["linear", "trigonal plana", "angular", "octaédrica"], "ans": 1, "fb": "BF₃ tem três domínios ligantes ao redor do boro e geometria trigonal plana."}, {"q": "CH₄ apresenta geometria molecular:", "opts": ["linear", "trigonal plana", "tetraédrica", "angular"], "ans": 2, "fb": "CH₄ tem quatro pares ligantes ao redor do carbono; a geometria ideal é tetraédrica, com ângulo próximo de 109,5°."}, {"q": "NH₃ tem geometria molecular piramidal trigonal porque:", "opts": ["tem três ligações e um par livre no nitrogênio", "tem duas ligações e dois pares livres", "tem quatro pares ligantes iguais", "é linear"], "ans": 0, "fb": "NH₃ é AX3E: três pares ligantes e um par livre. A geometria eletrônica é tetraédrica, mas a molecular é piramidal."}, {"q": "H₂O tem geometria molecular angular porque:", "opts": ["possui dois pares ligantes e dois pares isolados no oxigênio", "possui três pares ligantes e nenhum par isolado", "é formada por metal e ametal", "tem geometria linear"], "ans": 0, "fb": "H₂O é AX2E2: quatro domínios eletrônicos, mas apenas dois átomos ligados; a geometria molecular é angular."}, {"q": "O ângulo H–O–H na água é menor que 109,5° principalmente porque:", "opts": ["o oxigênio não tem elétrons", "pares isolados comprimem os pares ligantes", "a molécula é iônica", "os hidrogênios não fazem ligação"], "ans": 1, "fb": "Os pares isolados ocupam maior volume e comprimem os pares ligantes, levando a ângulo de aproximadamente 104,5°."}, {"q": "Na VSEPR, uma ligação dupla conta como:", "opts": ["dois domínios independentes", "um domínio eletrônico para determinar a geometria", "zero domínio", "sempre um par livre"], "ans": 1, "fb": "Para prever a geometria, uma ligação simples, dupla ou tripla conta como um domínio eletrônico, embora múltiplas ligações tenham maior densidade eletrônica."}, {"q": "A geometria eletrônica considera:", "opts": ["somente átomos ligados", "pares ligantes e pares isolados", "somente os núcleos dos átomos externos", "somente a polaridade final"], "ans": 1, "fb": "Geometria eletrônica inclui todos os domínios eletrônicos ao redor do átomo central."}, {"q": "A geometria molecular considera:", "opts": ["apenas a posição dos átomos, não os pares isolados como vértices visíveis", "somente os pares isolados", "somente a carga total", "somente o ponto de ebulição"], "ans": 0, "fb": "A geometria molecular descreve a posição dos átomos; pares isolados influenciam a forma, mas não aparecem como átomos."}, {"q": "SF₆, com seis domínios ligantes, tende a apresentar geometria:", "opts": ["linear", "trigonal plana", "tetraédrica", "octaédrica"], "ans": 3, "fb": "Seis domínios eletrônicos se organizam como octaedro, com ângulos de 90°."}, {"q": "PCl₅, com cinco domínios ligantes, é associado a:", "opts": ["bipirâmide trigonal", "angular", "linear", "piramidal trigonal"], "ans": 0, "fb": "Cinco domínios eletrônicos se organizam em bipirâmide trigonal, com posições axiais e equatoriais."}, {"q": "Uma molécula pode ter ligações polares e mesmo assim ser apolar quando:", "opts": ["os dipolos se cancelam pela geometria", "não há elétrons de valência", "todos os átomos viram íons livres", "o átomo central é sempre hidrogênio"], "ans": 0, "fb": "A polaridade molecular depende da soma vetorial dos dipolos; geometrias simétricas podem cancelar os dipolos."}, {"q": "CCl₄ é usualmente tratado como molécula apolar porque:", "opts": ["não possui ligações", "tem geometria tetraédrica simétrica", "é linear", "possui dois pares isolados no carbono"], "ans": 1, "fb": "As ligações C–Cl são polares, mas a geometria tetraédrica simétrica cancela os dipolos no conjunto."}, {"q": "Uma limitação importante da VSEPR é que ela:", "opts": ["fornece sempre comprimentos de ligação exatos", "é um modelo qualitativo e não descreve todos os efeitos orbitais/energéticos", "nunca funciona para moléculas simples", "não considera pares isolados"], "ans": 1, "fb": "VSEPR é muito útil como modelo introdutório, mas não substitui modelos quânticos e pode falhar em alguns sistemas, como certos compostos de metais de transição."}, {"q": "No gráfico da simulação desta página, a energia mínima representa:", "opts": ["a configuração espacial mais estável dentro do modelo qualitativo", "a molécula destruída", "a ausência de repulsão entre quaisquer elétrons", "o maior ponto de ebulição"], "ans": 0, "fb": "O mínimo indica a configuração em que as repulsões foram reduzidas no modelo didático; não é um cálculo quântico real."}, {"q": "O melhor uso pedagógico do VSEPR é:", "opts": ["decorar nomes sem observar a estrutura", "prever a forma, justificar polaridade e reconhecer limites do modelo", "substituir todos os experimentos", "ignorar eletronegatividade"], "ans": 1, "fb": "VSEPR ajuda a prever forma e polaridade, mas deve ser usado junto com eletronegatividade, dados experimentais e consciência das limitações."}];
+
+function qs(s, root=document){return root.querySelector(s)}
+function qsa(s, root=document){return [...root.querySelectorAll(s)]}
+function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
+function lerp(a,b,t){return a+(b-a)*t}
+function norm(v){const m=Math.hypot(v[0],v[1],v[2])||1; return [v[0]/m,v[1]/m,v[2]/m]}
+function mix(a,b,t){return norm([lerp(a[0],b[0],t),lerp(a[1],b[1],t),lerp(a[2],b[2],t)])}
+function rot(v, ax, ay){let [x,y,z]=v; let cy=Math.cos(ay), sy=Math.sin(ay); let x1=x*cy+z*sy, z1=-x*sy+z*cy; let cx=Math.cos(ax), sx=Math.sin(ax); let y1=y*cx-z1*sx, z2=y*sx+z1*cx; return [x1,y1,z2]}
+function project(v, w=760, h=470, scale=145){let [x,y,z]=v; let p=1/(1+z*0.22); return [w/2+x*scale*p, h/2-y*scale*p, p, z]}
+
+const GEOM = {
+  linear:[[ -1,0,0],[1,0,0]],
+  trig:[[1,0,0],[-0.5,0.866,0],[-0.5,-0.866,0]],
+  tetra:[[1,1,1],[-1,-1,1],[-1,1,-1],[1,-1,-1]].map(norm),
+  tbp:[[0,0,1],[0,0,-1],[1,0,0],[-0.5,0.866,0],[-0.5,-0.866,0]],
+  oct:[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]]
+};
+
+const EX = {
+  CO2:{formula:'CO₂', axe:'AX₂', central:'C', electron:'linear', mol:'linear', angle:'180°', polarity:'apolar', geom:'linear', text:'Dois domínios C=O se opõem a 180°. Os dipolos se cancelam.', domains:[
+    {type:'bond', atom:'O', label:'C=O', v:[-1,0,0], weight:1.18, dip:-1},
+    {type:'bond', atom:'O', label:'C=O', v:[1,0,0], weight:1.18, dip:1}
+  ]},
+  BF3:{formula:'BF₃', axe:'AX₃', central:'B', electron:'trigonal plana', mol:'trigonal plana', angle:'120°', polarity:'apolar', geom:'trig', text:'Três domínios B–F se organizam no plano. A simetria cancela os dipolos.', domains:GEOM.trig.map((v,i)=>({type:'bond', atom:'F', label:'B–F', v, weight:1, dip:i}))},
+  CH4:{formula:'CH₄', axe:'AX₄', central:'C', electron:'tetraédrica', mol:'tetraédrica', angle:'109,5°', polarity:'apolar', geom:'tetra', text:'Quatro domínios ligantes equivalentes formam um tetraedro simétrico.', domains:GEOM.tetra.map(v=>({type:'bond', atom:'H', label:'C–H', v, weight:1, dip:0}))},
+  NH3:{formula:'NH₃', axe:'AX₃E', central:'N', electron:'tetraédrica', mol:'piramidal trigonal', angle:'≈107°', polarity:'polar', geom:'tetra', text:'Três pares ligantes e um par livre: a geometria molecular fica piramidal.', domains:[
+    {type:'lp', atom:'E', label:'par livre', v:GEOM.tetra[0], weight:1.55},
+    {type:'bond', atom:'H', label:'N–H', v:GEOM.tetra[1], weight:1, dip:1},
+    {type:'bond', atom:'H', label:'N–H', v:GEOM.tetra[2], weight:1, dip:1},
+    {type:'bond', atom:'H', label:'N–H', v:GEOM.tetra[3], weight:1, dip:1}
+  ]},
+  H2O:{formula:'H₂O', axe:'AX₂E₂', central:'O', electron:'tetraédrica', mol:'angular', angle:'≈104,5°', polarity:'polar', geom:'tetra', text:'Dois pares ligantes e dois pares livres: pares livres comprimem o ângulo H–O–H.', domains:[
+    {type:'lp', atom:'E', label:'par livre', v:GEOM.tetra[0], weight:1.55},
+    {type:'lp', atom:'E', label:'par livre', v:GEOM.tetra[1], weight:1.55},
+    {type:'bond', atom:'H', label:'O–H', v:GEOM.tetra[2], weight:1, dip:1},
+    {type:'bond', atom:'H', label:'O–H', v:GEOM.tetra[3], weight:1, dip:1}
+  ]},
+  CCl4:{formula:'CCl₄', axe:'AX₄', central:'C', electron:'tetraédrica', mol:'tetraédrica', angle:'109,5°', polarity:'apolar', geom:'tetra', text:'As ligações C–Cl são polares, mas a simetria tetraédrica cancela os dipolos.', domains:GEOM.tetra.map(v=>({type:'bond', atom:'Cl', label:'C–Cl', v, weight:1, dip:1}))},
+  PCl5:{formula:'PCl₅', axe:'AX₅', central:'P', electron:'bipirâmide trigonal', mol:'bipirâmide trigonal', angle:'90°/120°', polarity:'apolar', geom:'tbp', text:'Cinco domínios: dois axiais e três equatoriais.', domains:GEOM.tbp.map(v=>({type:'bond', atom:'Cl', label:'P–Cl', v, weight:1, dip:1}))},
+  SF6:{formula:'SF₆', axe:'AX₆', central:'S', electron:'octaédrica', mol:'octaédrica', angle:'90°', polarity:'apolar', geom:'oct', text:'Seis domínios ligantes se distribuem como um octaedro.', domains:GEOM.oct.map(v=>({type:'bond', atom:'F', label:'S–F', v, weight:1, dip:1}))}
+};
+
+function startVec(v,i){
+  const crowd = norm([0.22 + 0.06*i, 0.85 - 0.04*i, 0.25 + 0.03*i]);
+  return mix(crowd, norm(v), 0.18);
+}
+function positions(ex, t){
+  return ex.domains.map((d,i)=>({ ...d, cur: mix(startVec(d.v,i), norm(d.v), t) }));
+}
+function energyFor(ex, t, lpWeight){
+  const ps = positions(ex,t);
+  let U=0;
+  for(let i=0;i<ps.length;i++){
+    for(let j=i+1;j<ps.length;j++){
+      const a=ps[i], b=ps[j];
+      const dx=a.cur[0]-b.cur[0], dy=a.cur[1]-b.cur[1], dz=a.cur[2]-b.cur[2];
+      const dist=Math.hypot(dx,dy,dz)+0.08;
+      const wa = a.type==='lp'?lpWeight:a.weight;
+      const wb = b.type==='lp'?lpWeight:b.weight;
+      U += (wa*wb)/(dist*dist);
+    }
+  }
+  return U;
+}
+function normalizedEnergy(ex,t,lpw){
+  const e0=energyFor(ex,0,lpw), e1=energyFor(ex,1,lpw), e=energyFor(ex,t,lpw);
+  return clamp((e-e1)/(e0-e1 || 1),0,1);
+}
+
+function renderVSEPR(){
+  const key = qs('#molSelect').value;
+  const ex = EX[key];
+  const t = Number(qs('#relaxRange').value)/100;
+  const lpw = Number(qs('#lpRange').value);
+  const rotDeg = Number(qs('#rotRange').value);
+  qs('#relaxOut').textContent = Math.round(t*100)+'%';
+  qs('#lpOut').textContent = lpw.toFixed(2).replace('.',',')+'×';
+  qs('#rotOut').textContent = rotDeg+'°';
+  qs('#axeOut').textContent = ex.axe;
+  qs('#geomOut').textContent = ex.mol;
+  const en=normalizedEnergy(ex,t,lpw);
+  qs('#energyOut').textContent = (100*en).toFixed(0)+'%';
+  qs('#interpretOut').innerHTML = `<strong>${ex.formula}:</strong> geometria eletrônica ${ex.electron}; geometria molecular ${ex.mol}; ângulo típico ${ex.angle}; molécula ${ex.polarity}. ${ex.text}`;
+
+  const svg=qs('#vseprSvg');
+  const ax= -0.35, ay=rotDeg*Math.PI/180;
+  const ps = positions(ex,t).map((d,i)=>{
+    const r = rot(d.cur, ax, ay);
+    const p = project(r);
+    return {...d, r, p, i};
+  }).sort((a,b)=>a.p[3]-b.p[3]);
+
+  let bonds='', atoms='', lobes='', labels='', dipoles='';
+  const center=[380,235];
+  for(const d of ps){
+    const [x,y,p,z]=d.p;
+    const opacity=0.72+0.28*p;
+    if(d.type==='bond'){
+      bonds += `<line x1="${center[0]}" y1="${center[1]}" x2="${x}" y2="${y}" stroke="#24425f" stroke-width="${7*p}" stroke-linecap="round" opacity="${opacity}"/>`;
+      atoms += `<circle cx="${x}" cy="${y}" r="${22*p+6}" fill="#e8f3ff" stroke="#1267b3" stroke-width="3"/><text x="${x}" y="${y+6}" text-anchor="middle" font-weight="950" fill="#1267b3">${d.atom}</text>`;
+      if(ex.polarity==='polar' && d.dip){
+        const mx=(center[0]+x)/2, my=(center[1]+y)/2;
+        dipoles += `<line x1="${mx}" y1="${my}" x2="${x*0.75+center[0]*0.25}" y2="${y*0.75+center[1]*0.25}" stroke="#dc2626" stroke-width="3" marker-end="url(#arrowDip)" opacity=".55"/>`;
+      }
+    } else {
+      lobes += `<ellipse cx="${x}" cy="${y}" rx="${38*p*lpw/1.55}" ry="${24*p*lpw/1.55}" fill="#7c3aed" opacity=".28" stroke="#7c3aed" stroke-width="3" transform="rotate(${rotDeg/2} ${x} ${y})"/><text x="${x}" y="${y+5}" text-anchor="middle" font-weight="950" fill="#5b21b6">E</text>`;
+    }
+    labels += `<text x="${x}" y="${y+44}" text-anchor="middle" font-size="12" font-weight="800" fill="#607086">${d.label}</text>`;
+  }
+
+  const title = `<text x="380" y="38" text-anchor="middle" font-size="22" font-weight="950" fill="#0d2745">${ex.formula} · ${ex.axe}</text>
+  <text x="380" y="62" text-anchor="middle" font-size="14" font-weight="850" fill="#607086">geometria molecular: ${ex.mol} · ${ex.angle}</text>`;
+  svg.innerHTML = `<defs><marker id="arrowDip" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs>
+    <rect x="0" y="0" width="760" height="470" rx="24" fill="transparent"/>
+    ${title}
+    <circle cx="${center[0]}" cy="${center[1]}" r="31" fill="#0ea5a3" stroke="#fff" stroke-width="5"/>
+    <text x="${center[0]}" y="${center[1]+7}" text-anchor="middle" font-size="22" font-weight="950" fill="#fff">${ex.central}</text>
+    ${bonds}${lobes}${atoms}${dipoles}${labels}
+    <text x="380" y="435" text-anchor="middle" font-size="13" font-weight="850" fill="#607086">arranjo espacial qualitativo: pares livres aparecem como nuvens roxas</text>`;
+
+  renderEnergyGraph(ex, t, lpw);
+}
+
+function renderEnergyGraph(ex,t,lpw){
+  const svg=qs('#energySvg');
+  const pad=34, W=520, H=220;
+  const vals=[];
+  for(let i=0;i<=70;i++){ const tt=i/70; vals.push(normalizedEnergy(ex,tt,lpw)); }
+  const path = vals.map((v,i)=>{
+    const x=pad+i*(W-2*pad)/(vals.length-1);
+    const y=H-pad-v*(H-2*pad);
+    return `${i?'L':'M'}${x.toFixed(1)} ${y.toFixed(1)}`;
+  }).join(' ');
+  const x=pad+t*(W-2*pad), y=H-pad-normalizedEnergy(ex,t,lpw)*(H-2*pad);
+  svg.innerHTML = `<line x1="${pad}" y1="${H-pad}" x2="${W-pad}" y2="${H-pad}" stroke="#94a3b8"/>
+    <line x1="${pad}" y1="${pad}" x2="${pad}" y2="${H-pad}" stroke="#94a3b8"/>
+    <path d="${path}" fill="none" stroke="#1267b3" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="${x}" cy="${y}" r="8" fill="#f59e0b" stroke="#fff" stroke-width="3"/>
+    <text x="${W/2}" y="${H-4}" text-anchor="middle" font-size="12" font-weight="850" fill="#607086">relaxação para geometria de menor repulsão</text>
+    <text x="12" y="32" transform="rotate(-90 12 32)" font-size="12" font-weight="850" fill="#607086">energia qualitativa</text>
+    <text x="${W-pad}" y="${H-pad-8}" text-anchor="end" font-size="12" font-weight="900" fill="#059669">mínimo</text>`;
+}
+
+function initSim(){
+  ['molSelect','relaxRange','lpRange','rotRange'].forEach(id=>qs('#'+id)?.addEventListener('input',renderVSEPR));
+  renderVSEPR();
+}
+function miniSvg(id, pts, lps=[]){
+  const el=qs('#'+id); if(!el)return;
+  const c=[150,58];
+  let lines='', atoms='', lobes='';
+  pts.forEach((v,i)=>{const p=project(rot(norm(v),-.25,.65),300,116,42); lines+=`<line x1="${c[0]}" y1="${c[1]}" x2="${p[0]}" y2="${p[1]}" stroke="#24425f" stroke-width="4" stroke-linecap="round"/>`; atoms+=`<circle cx="${p[0]}" cy="${p[1]}" r="10" fill="#e8f3ff" stroke="#1267b3" stroke-width="2"/>`;});
+  lps.forEach(v=>{const p=project(rot(norm(v),-.25,.65),300,116,42); lobes+=`<ellipse cx="${p[0]}" cy="${p[1]}" rx="16" ry="10" fill="#7c3aed" opacity=".3" stroke="#7c3aed"/>`;});
+  el.innerHTML=`<svg viewBox="0 0 300 116" width="100%" height="116"><circle cx="${c[0]}" cy="${c[1]}" r="14" fill="#0ea5a3"/><text x="${c[0]}" y="${c[1]+5}" text-anchor="middle" font-weight="950" fill="#fff">A</text>${lines}${lobes}${atoms}</svg>`;
+}
+function initMinis(){
+  miniSvg('miniLinear', GEOM.linear);
+  miniSvg('miniTrig', GEOM.trig);
+  miniSvg('miniTetra', GEOM.tetra);
+  miniSvg('miniTBP', GEOM.tbp);
+  miniSvg('miniOct', GEOM.oct);
+  miniSvg('miniLP', [GEOM.tetra[2],GEOM.tetra[3]], [GEOM.tetra[0],GEOM.tetra[1]]);
+}
+function initChecks(){
+  qsa('.check').forEach(cp=>cp.addEventListener('click',e=>{
+    if(!e.target.matches('button'))return;
+    const ok=e.target.dataset.correct==='true';
+    qsa('button',cp).forEach(b=>{b.disabled=true;b.classList.remove('correct','wrong');if(b.dataset.correct==='true')b.classList.add('correct')});
+    if(!ok)e.target.classList.add('wrong');
+    qs('.feedback',cp)?.classList.add('show');
+  }));
+}
+function initQuiz(){
+  const root=qs('#quizList'); if(!root)return;
+  root.innerHTML = QUIZ.map((q,idx)=>`<div class="quiz-item" data-q="${idx}"><h4>${idx+1}. ${q.q}</h4><div class="answers">${q.opts.map((o,i)=>`<button data-i="${i}">${String.fromCharCode(65+i)}) ${o}</button>`).join('')}</div><div class="feedback"></div></div>`).join('');
+  const answered={};
+  function score(){
+    const correct=Object.values(answered).filter(x=>x).length;
+    qs('#scoreBox').textContent=`Pontuação: ${correct}/${QUIZ.length}`;
+  }
+  root.addEventListener('click',e=>{
+    if(!e.target.matches('button'))return;
+    const item=e.target.closest('.quiz-item');
+    const idx=Number(item.dataset.q), chosen=Number(e.target.dataset.i), q=QUIZ[idx];
+    qsa('button',item).forEach((b,i)=>{b.disabled=true;b.classList.remove('correct','wrong');if(i===q.ans)b.classList.add('correct');if(i===chosen&&i!==q.ans)b.classList.add('wrong')});
+    answered[idx]=chosen===q.ans;
+    const fb=qs('.feedback',item);
+    fb.innerHTML=(chosen===q.ans?'<strong>Acertou.</strong> ':'<strong>Errou.</strong> ')+q.fb;
+    fb.classList.add('show');
+    score();
+  });
+  qs('#resetQuiz').addEventListener('click',()=>location.reload());
+  score();
+}
+
+/* ===== V25: simulações biológicas ===== */
+let bioMode = 'fit';
+const bioQuestions = {
+  fit: {
+    q:'Por que a forma 3D de uma molécula importa no encaixe com um alvo biológico?',
+    opts:[
+      ['Porque o alvo reconhece apenas a massa molar.', false],
+      ['Porque forma e distribuição de regiões polares/apolares influenciam a complementaridade.', true],
+      ['Porque toda molécula com carbono se encaixa em qualquer receptor.', false]
+    ],
+    fb:'O encaixe depende da complementaridade espacial e das interações químicas: regiões polares, apolares, doadoras/aceptoras e carregadas precisam estar bem posicionadas.'
+  },
+  micelle: {
+    q:'Por que moléculas anfipáticas podem formar micelas em água?',
+    opts:[
+      ['Porque a cabeça apolar busca água.', false],
+      ['Porque cabeças polares ficam em contato com a água e caudas apolares se escondem no interior.', true],
+      ['Porque toda molécula anfipática é iônica cristalina.', false]
+    ],
+    fb:'A micela reduz o contato das caudas apolares com a água e mantém as cabeças polares/hidrofílicas expostas ao solvente.'
+  },
+  membrane: {
+    q:'Por que a bicamada lipídica é uma barreira para íons?',
+    opts:[
+      ['Porque o interior da bicamada é predominantemente apolar.', true],
+      ['Porque íons são apolares e atravessam facilmente.', false],
+      ['Porque a membrana não possui regiões polares.', false]
+    ],
+    fb:'Íons carregados interagem fortemente com água e atravessam mal o interior apolar; por isso canais e transportadores são importantes.'
+  },
+  properties: {
+    q:'A regra “semelhante dissolve semelhante” sugere que:',
+    opts:[
+      ['substâncias polares tendem a interagir melhor com solventes polares.', true],
+      ['moléculas apolares sempre conduzem eletricidade.', false],
+      ['a geometria molecular nunca importa.', false]
+    ],
+    fb:'Polaridade e distribuição espacial das regiões da molécula influenciam solubilidade e interações intermoleculares.'
+  }
+};
+
+function drawAmphiphile(x,y,ang=0,scale=1){
+  const c=Math.cos(ang), s=Math.sin(ang);
+  function tr(px,py){return [x+(px*c-py*s)*scale, y+(px*s+py*c)*scale]}
+  const head=tr(0,0), tail1=tr(32,0), tail2=tr(68,0), tail3=tr(104,0);
+  return `<line x1="${head[0]}" y1="${head[1]}" x2="${tail3[0]}" y2="${tail3[1]}" stroke="#f59e0b" stroke-width="${7*scale}" stroke-linecap="round"/>
+  <circle cx="${head[0]}" cy="${head[1]}" r="${15*scale}" fill="#1267b3" stroke="#fff" stroke-width="3"/>
+  <text x="${head[0]}" y="${head[1]+4}" text-anchor="middle" fill="#fff" font-size="${10*scale}" font-weight="900">polar</text>
+  <text x="${tail3[0]}" y="${tail3[1]+4}" text-anchor="middle" fill="#8a5a08" font-size="${10*scale}" font-weight="900">apolar</text>`;
+}
+
+function renderBio(){
+  const svg = qs('#bioSvg'); if(!svg) return;
+  const shape = Number(qs('#shapeRange')?.value || 70);
+  const polar = Number(qs('#polarRange')?.value || 65);
+  const amp = Number(qs('#ampRange')?.value || 60);
+  qs('#shapeOut').textContent = shape+'%';
+  qs('#polarOut').textContent = polar+'%';
+  qs('#ampOut').textContent = amp+'%';
+
+  qs('#shapeControl').style.display = bioMode==='fit' ? 'block':'none';
+  qs('#polarControl').style.display = (bioMode==='fit'||bioMode==='properties') ? 'block':'none';
+  qs('#assemblyControl').style.display = (bioMode==='micelle'||bioMode==='membrane') ? 'block':'none';
+
+  if(bioMode==='fit'){
+    const fit = Math.round((shape*0.55 + polar*0.45));
+    qs('#bioTitle').textContent='Encaixe molecular: forma + polaridade';
+    qs('#bioText').textContent='A geometria de uma molécula altera como ela se encaixa em um alvo biológico. O encaixe melhora quando a forma e as regiões polares/apolares são complementares.';
+    qs('#fitOut').textContent=fit+'%'; qs('#solOut').textContent=polar>60?'favorável':'limitada'; qs('#orgOut').textContent='complexo';
+    qs('#fitBar').style.width=fit+'%';
+    qs('#bioInterpret').innerHTML = `<strong>Leitura:</strong> encaixe não é apenas “chave-fechadura” geométrica. A distribuição espacial de cargas e regiões polares/apolares também importa.`;
+    const gap = 100-shape;
+    svg.innerHTML=`<rect x="0" y="0" width="760" height="430" rx="24" fill="#f8fbff"/>
+    <text x="380" y="42" text-anchor="middle" font-size="20" font-weight="950" fill="#0d2745">Encaixe molecular: forma e interações</text>
+    <path d="M145 130 C210 80,260 120,290 170 C330 245,255 300,185 275 C115 250,90 176,145 130 Z" fill="#ede9fe" stroke="#7c3aed" stroke-width="4"/>
+    <text x="197" y="205" text-anchor="middle" font-weight="950" fill="#5b21b6">alvo</text>
+    <g transform="translate(${410-gap*0.7} 165)">
+      <path d="M0 30 C45 -30,130 -8,150 45 C170 97,80 130,35 98 C5 78,-15 55,0 30 Z" fill="#e8f3ff" stroke="#1267b3" stroke-width="4"/>
+      <circle cx="45" cy="45" r="18" fill="#1267b3"/><text x="45" y="50" text-anchor="middle" fill="#fff" font-weight="900">+</text>
+      <circle cx="112" cy="72" r="18" fill="#dc2626"/><text x="112" y="77" text-anchor="middle" fill="#fff" font-weight="900">−</text>
+      <text x="78" y="150" text-anchor="middle" font-weight="900" fill="#1267b3">molécula</text>
+    </g>
+    <line x1="300" y1="205" x2="${410-gap*0.7}" y2="205" stroke="${fit>70?'#059669':'#dc2626'}" stroke-width="6" stroke-dasharray="8 8"/>
+    <text x="380" y="350" text-anchor="middle" fill="#607086" font-weight="900">encaixe estimado: ${fit}%</text>`;
+  }
+
+  if(bioMode==='micelle'){
+    const n = Math.max(8, Math.round(8 + amp/5));
+    qs('#bioTitle').textContent='Micela: moléculas anfipáticas em água';
+    qs('#bioText').textContent='Moléculas anfipáticas têm região polar e região apolar. Em água, podem formar micelas: cabeças polares para fora e caudas apolares para dentro.';
+    qs('#fitOut').textContent='--'; qs('#solOut').textContent=amp>45?'dispersa':'baixa'; qs('#orgOut').textContent=amp>45?'micela':'agregados';
+    qs('#fitBar').style.width=amp+'%';
+    let parts='';
+    const cx=380, cy=220;
+    for(let i=0;i<n;i++){
+      const a=i*2*Math.PI/n;
+      const x=cx+120*Math.cos(a), y=cy+120*Math.sin(a);
+      parts += drawAmphiphile(x,y,a+Math.PI,0.86);
+    }
+    let waters='';
+    for(let i=0;i<16;i++){
+      const x=60+(i*47)%650, y=70+((i*83)%290);
+      waters += `<circle cx="${x}" cy="${y}" r="7" fill="#e94942"/><circle cx="${x-8}" cy="${y+8}" r="4" fill="#fff" stroke="#8aa4be"/><circle cx="${x+8}" cy="${y+8}" r="4" fill="#fff" stroke="#8aa4be"/>`;
+    }
+    svg.innerHTML=`<rect x="0" y="0" width="760" height="430" rx="24" fill="#e7f6ff"/>
+    <text x="380" y="42" text-anchor="middle" font-size="20" font-weight="950" fill="#0d2745">Micela: caudas apolares escondidas da água</text>
+    ${waters}<circle cx="${cx}" cy="${cy}" r="82" fill="#fff7ed" stroke="#f59e0b" stroke-dasharray="8 8" stroke-width="3"/>
+    ${parts}
+    <text x="380" y="360" text-anchor="middle" fill="#607086" font-weight="900">cabeças polares em contato com H₂O; caudas apolares no interior</text>`;
+    qs('#bioInterpret').innerHTML = `<strong>Leitura:</strong> a organização reduz o contato da parte apolar com a água. Isso ajuda a entender micelas e transporte de gotículas de óleo.`;
+  }
+
+  if(bioMode==='membrane'){
+    qs('#bioTitle').textContent='Membrana celular: bicamada anfipática';
+    qs('#bioText').textContent='Fosfolipídios são anfipáticos: cabeças polares interagem com água e caudas apolares formam o interior da bicamada.';
+    qs('#fitOut').textContent='seletivo'; qs('#solOut').textContent='polar/apolar'; qs('#orgOut').textContent=amp>45?'bicamada':'instável';
+    qs('#fitBar').style.width=amp+'%';
+    let lipids='';
+    for(let x=70;x<710;x+=45){
+      lipids += drawAmphiphile(x,115,Math.PI/2,0.72);
+      lipids += drawAmphiphile(x,295,-Math.PI/2,0.72);
+    }
+    svg.innerHTML=`<rect x="0" y="0" width="760" height="430" rx="24" fill="#e7f6ff"/>
+    <text x="380" y="42" text-anchor="middle" font-size="20" font-weight="950" fill="#0d2745">Bicamada: cabeças polares e interior apolar</text>
+    <rect x="0" y="160" width="760" height="110" fill="#fff7ed" opacity=".7"/>
+    ${lipids}
+    <circle cx="150" cy="65" r="22" fill="#1267b3"/><text x="150" y="72" text-anchor="middle" fill="#fff" font-weight="900">Na⁺</text>
+    <path d="M150 88 C200 125,235 165,260 210" fill="none" stroke="#dc2626" stroke-width="5" stroke-dasharray="8 8"/>
+    <text x="286" y="214" fill="#dc2626" font-weight="900">barreira para íons</text>
+    <circle cx="575" cy="70" r="20" fill="#475569"/><text x="575" y="77" text-anchor="middle" fill="#fff" font-weight="900">O₂</text>
+    <path d="M575 92 C565 145,565 245,575 330" fill="none" stroke="#059669" stroke-width="5" marker-end="url(#arrowBio)"/>
+    <defs><marker id="arrowBio" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#059669"/></marker></defs>
+    <text x="530" y="355" fill="#059669" font-weight="900">molécula pequena apolar</text>`;
+    qs('#bioInterpret').innerHTML = `<strong>Leitura:</strong> a bicamada separa ambientes aquosos e dificulta a passagem direta de íons, mas moléculas pequenas apolares atravessam melhor.`;
+  }
+
+  if(bioMode==='properties'){
+    const sol = polar;
+    qs('#bioTitle').textContent='Propriedades: forma, polaridade e solubilidade';
+    qs('#bioText').textContent='A geometria molecular ajuda a decidir se os dipolos se cancelam. Essa polaridade influencia solubilidade, forças intermoleculares e propriedades macroscópicas.';
+    qs('#fitOut').textContent='forma'; qs('#solOut').textContent=sol>55?'água':'apolar'; qs('#orgOut').textContent='interações';
+    qs('#fitBar').style.width=polar+'%';
+    svg.innerHTML=`<rect x="0" y="0" width="760" height="430" rx="24" fill="#f8fbff"/>
+    <text x="380" y="42" text-anchor="middle" font-size="20" font-weight="950" fill="#0d2745">Semelhante dissolve semelhante</text>
+    <rect x="70" y="95" width="260" height="250" rx="24" fill="#e7f6ff" stroke="#bfdbfe"/>
+    <rect x="430" y="95" width="260" height="250" rx="24" fill="#fff7ed" stroke="#fed7aa"/>
+    <text x="200" y="130" text-anchor="middle" font-weight="950" fill="#1267b3">ambiente polar</text>
+    <text x="560" y="130" text-anchor="middle" font-weight="950" fill="#c2410c">ambiente apolar</text>
+    ${Array.from({length:10},(_,i)=>`<circle cx="${110+(i*37)%180}" cy="${165+((i*61)%150)}" r="10" fill="#e94942"/><circle cx="${103+(i*37)%180}" cy="${174+((i*61)%150)}" r="5" fill="#fff" stroke="#8aa4be"/><circle cx="${117+(i*37)%180}" cy="${174+((i*61)%150)}" r="5" fill="#fff" stroke="#8aa4be"/>`).join('')}
+    ${Array.from({length:8},(_,i)=>`<line x1="${470+(i*28)%160}" y1="${170+((i*49)%120)}" x2="${530+(i*28)%160}" y2="${185+((i*49)%120)}" stroke="#f59e0b" stroke-width="8" stroke-linecap="round"/>`).join('')}
+    <circle cx="${polar>55?200:560}" cy="300" r="24" fill="${polar>55?'#1267b3':'#f59e0b'}"/><text x="${polar>55?200:560}" y="306" text-anchor="middle" fill="#fff" font-weight="950">mol</text>
+    <text x="380" y="385" text-anchor="middle" fill="#607086" font-weight="900">compatibilidade polar/apolar ajustada: ${polar}%</text>`;
+    qs('#bioInterpret').innerHTML = `<strong>Leitura:</strong> moléculas polares tendem a interagir melhor com ambientes polares; partes apolares tendem a preferir ambientes apolares.`;
+  }
+
+  renderBioQuestion();
+}
+
+function renderBioQuestion(){
+  const data = bioQuestions[bioMode];
+  qs('#bioQuestion').textContent = data.q;
+  qs('#bioAnswers').innerHTML = data.opts.map((o,i)=>`<button data-ok="${o[1]}">${String.fromCharCode(65+i)}) ${o[0]}</button>`).join('');
+  const fb = qs('#bioFeedback'); fb.classList.remove('show'); fb.textContent='';
+}
+
+function initBioLab(){
+  qsa('[data-bio-mode]').forEach(b=>b.addEventListener('click',()=>{
+    qsa('[data-bio-mode]').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    bioMode = b.dataset.bioMode;
+    renderBio();
+  }));
+  ['shapeRange','polarRange','ampRange'].forEach(id=>qs('#'+id)?.addEventListener('input',renderBio));
+  qs('#bioAnswers')?.addEventListener('click',e=>{
+    if(!e.target.matches('button')) return;
+    const ok = e.target.dataset.ok === 'true';
+    qsa('button', qs('#bioAnswers')).forEach(btn=>{
+      btn.disabled=true; btn.classList.remove('correct','wrong');
+      if(btn.dataset.ok==='true') btn.classList.add('correct');
+    });
+    if(!ok) e.target.classList.add('wrong');
+    const fb=qs('#bioFeedback');
+    fb.textContent = bioQuestions[bioMode].fb;
+    fb.classList.add('show');
+  });
+  renderBio();
+}
+
+document.addEventListener('DOMContentLoaded',()=>{initSim();initMinis();initChecks();initBioLab();initQuiz();});
+</script>
+</body>
+</html>
